@@ -1,125 +1,44 @@
-import Link from "next/link";
+"use client";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
-import { Utensils, Sparkles, Calendar, Car, Truck, ShoppingBag, Briefcase, Wrench, Code, ArrowRight, MapPin, MessageCircle, Search } from "lucide-react";
-import HeroIllustration from "@/components/HeroIllustration";
+import { useLanguage } from "@/components/LanguageProvider";
 
-const categories = [
-  { icon: Utensils, title: "Restaurant & Hotel Jobs", desc: "Waiters, chefs, cooks, kitchen helpers, housekeeping." },
-  { icon: Sparkles, title: "Cleaning & Housekeeping", desc: "Home and office cleaners, housekeeping workers." },
-  { icon: Calendar, title: "Events & Temporary Work", desc: "Event assistants, setup crews, catering staff." },
-  { icon: Car, title: "Parking & Facility Services", desc: "Parking attendants, valet, facility assistants." },
-  { icon: Truck, title: "Delivery & Logistics", desc: "Delivery personnel, warehouse assistants, loaders." },
-  { icon: ShoppingBag, title: "Retail & Sales", desc: "Shop assistants, sales staff, cashiers." },
-  { icon: Briefcase, title: "Office & Administration", desc: "Office assistants, receptionists, data entry." },
-  { icon: Wrench, title: "Technical & Skilled Trades", desc: "Electricians, plumbers, mechanics, technicians." },
-  { icon: Code, title: "IT & Professional Careers", desc: "Software developers, designers, engineers." },
+const photos = {
+  people: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=80",
+  cafe: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1000&q=80",
+  office: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=80",
+  work: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=80",
+  business: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=80",
+};
+const districts = ["Kasaragod", "Kannur", "Wayanad", "Kozhikode", "Malappuram", "Palakkad", "Thrissur", "Ernakulam", "Idukki", "Kottayam", "Alappuzha", "Pathanamthitta", "Kollam", "Thiruvananthapuram"];
+const workTypes = ["Full-Time Careers", "Flexible Work", "Temporary Work", "Contract Opportunities", "Professional Careers"];
+const industries = [
+  { name: "Hospitality & food", image: photos.cafe, size: "md:col-span-2 md:row-span-2" },
+  { name: "Retail & local business", image: photos.business, size: "" },
+  { name: "Office & administration", image: photos.office, size: "" },
+  { name: "Technical & skilled work", image: photos.work, size: "md:col-span-2" },
 ];
-
-const trending = ["Waiter / Restaurant Staff","Cook / Chef","Housekeeping Staff","Cleaner","Delivery Executive","Driver","Security Guard","Parking Attendant","Event Staff","Retail Sales Assistant","Office Assistant","Electrician","Plumber","Technician","Software Developer","IT Support Executive"];
-
-const locations = ["Kozhikode","Kochi","Malappuram","Thrissur","Kannur","Thiruvananthapuram"];
+const linkProps = { target: "_blank", rel: "noopener noreferrer" };
 
 export default function Home() {
-  return (
-    <div>
-      {/* Hero */}
-      <section className="bg-white relative overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none hidden md:block"><HeroIllustration /></div>
-        <div className="relative max-w-4xl mx-auto px-6 py-20 text-center">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-brand-cream text-brand-navy text-xs font-semibold tracking-widest">JOBS & OPPORTUNITIES IN KERALA</span>
-          <h1 className="mt-6 text-5xl md:text-7xl font-bold text-brand-navy leading-tight">
-            Your Next Opportunity<span className="text-brand-yellow">.</span><br />Starts Here<span className="text-brand-yellow">.</span>
-          </h1>
-          <p className="mt-4 text-brand-body text-lg">Discover jobs. Connect with employers. Build your future, closer to home.</p>
-          <div className="mt-8 flex justify-center gap-3 flex-wrap">
-            <a href={siteConfig.jobSeekerFormUrl} target="_blank" rel="noopener noreferrer" className="px-6 py-3 bg-brand-yellow text-brand-navy rounded-full font-semibold hover:opacity-90 transition">Find a Job →</a>
-            <a href={siteConfig.employerFormUrl} target="_blank" rel="noopener noreferrer" className="px-6 py-3 border border-brand-navy text-brand-navy rounded-full font-semibold hover:bg-brand-navy hover:text-white transition">Hire Employees ↗</a>
-          </div>
-          <div className="mt-10 bg-white border border-brand-border rounded-2xl shadow-sm p-3 max-w-2xl mx-auto">
-            <div className="grid md:grid-cols-3 gap-3 items-end">
-              <input placeholder="Job title or keyword" className="border border-brand-border rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-yellow" />
-              <input placeholder="Location" className="border border-brand-border rounded-lg px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-yellow" />
-              <a href={siteConfig.jobSeekerFormUrl} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 bg-brand-yellow text-brand-navy rounded-lg font-semibold text-center">Search Jobs →</a>
-            </div>
-          </div>
-          <p className="mt-4 text-xs text-brand-body">Local opportunities. Real connections. Across Kerala.</p>
-        </div>
-      </section>
-
-      {/* Categories */}
-      <section id="categories" className="py-16 bg-brand-cream">
-        <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-brand-navy">Find Work Across Different Industries</h2>
-          <p className="mt-2 text-brand-body">From everyday service jobs to specialist careers, explore different types of work in one place.</p>
-          <div className="mt-8 grid sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {categories.map(c => {
-              const Icon = c.icon;
-              return (
-                <div key={c.title} className="bg-white p-5 rounded-xl border border-brand-border hover:border-brand-yellow hover:-translate-y-1 transition shadow-sm">
-                  <div className="w-10 h-10 rounded-lg bg-brand-cream flex items-center justify-center text-brand-navy"><Icon size={20} /></div>
-                  <h3 className="mt-3 font-semibold text-brand-navy">{c.title}</h3>
-                  <p className="mt-1 text-sm text-brand-body">{c.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Trending roles */}
-      <section className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-brand-navy">Explore Popular Job Roles</h2>
-          <p className="mt-2 text-brand-body">Find work that matches your skills and experience.</p>
-          <div className="mt-6 grid sm:grid-cols-2 md:grid-cols-4 gap-3">
-            {trending.map(t => (
-              <a key={t} href={siteConfig.jobSeekerFormUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-lg border border-brand-border hover:border-brand-yellow hover:shadow-sm transition">
-                <span className="text-sm font-medium text-brand-navy">{t}</span>
-                <ArrowRight size={16} className="text-brand-body" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Audiences */}
-      <section className="py-16 bg-brand-cream">
-        <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-6">
-          <div className="bg-white p-8 rounded-2xl border border-brand-border">
-            <h3 className="text-2xl font-bold text-brand-navy">Looking for a Job?</h3>
-            <p className="mt-2 text-brand-body">Tell us what kind of work you want, where you want to work, and what skills you bring.</p>
-            <a href={siteConfig.jobSeekerFormUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 px-5 py-2.5 bg-brand-yellow text-brand-navy rounded-lg font-semibold">Find a Job</a>
-          </div>
-          <div className="bg-brand-navy text-white p-8 rounded-2xl">
-            <h3 className="text-2xl font-bold">Need Staff for Your Business?</h3>
-            <p className="mt-2 text-white/80">Tell us about your vacancy and the people you need for your team.</p>
-            <a href={siteConfig.employerFormUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 px-5 py-2.5 bg-brand-yellow text-brand-navy rounded-lg font-semibold">Hire Employees</a>
-          </div>
-        </div>
-      </section>
-
-      {/* Kerala */}
-      <section className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-brand-navy">Explore Opportunities Across Kerala</h2>
-          <p className="mt-2 text-brand-body">From busy hospitality businesses in Kochi to retail and professional workplaces in Kozhikode and beyond.</p>
-          <div className="mt-6 grid grid-cols-2 md:grid-cols-3 gap-3">
-            {locations.map(l => (
-              <a key={l} href={siteConfig.jobSeekerFormUrl} target="_blank" rel="noopener noreferrer" className="p-4 border border-brand-border rounded-lg text-center font-medium text-brand-navy hover:border-brand-yellow hover:shadow-sm transition flex items-center justify-center gap-2"><MapPin size={16} className="text-brand-yellow" />{l}</a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WhatsApp */}
-      <section className="py-12 bg-brand-cream">
-        <div className="max-w-6xl mx-auto px-4 text-center">
-          <MessageCircle className="mx-auto text-brand-yellow" size={32} />
-          <h2 className="mt-3 text-2xl font-bold text-brand-navy">Stay Connected With JobMee</h2>
-          <p className="mt-2 text-brand-body">Join our community to stay connected with JobMee and see the updates shared with members.</p>
-          <a href={siteConfig.whatsappCommunityUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 px-5 py-2.5 bg-green-500 text-white rounded-lg font-semibold hover:opacity-90">Join Our WhatsApp Community</a>
-        </div>
-      </section>
-    </div>
-  );
+  const { lang } = useLanguage();
+  const ml = lang === "ml";
+  return <div className={ml ? "malayalam" : ""}>
+    <section className="overflow-hidden bg-[#F8F6F0]">
+      <div className="max-w-7xl mx-auto px-5 pt-14 md:pt-20 text-center">
+        <p className="reveal text-[11px] tracking-[.2em] font-extrabold text-[#806B3A]">PEOPLE. WORK. KERALA.</p>
+        <h1 className="reveal-2 mt-5 max-w-4xl mx-auto text-[clamp(3rem,8vw,7.4rem)] leading-[.95] tracking-[-.065em] font-extrabold text-brand-navy">{ml ? "നല്ല ജോലി. മികച്ച അവസരങ്ങൾ." : <>Good Work.<br/>Better Opportunities.</>}</h1>
+        <p className="reveal-3 mt-6 text-base md:text-lg text-brand-body">{ml ? "നിങ്ങളുടെ ജീവിതത്തിന് അനുയോജ്യമായ ജോലി. നിങ്ങളുടെ ബിസിനസിന് യോജിച്ച ആളുകൾ." : "Find work that fits your life. Hire people who fit your business."}</p>
+        <div className="reveal-3 mt-8 flex flex-wrap justify-center gap-3"><a className="rounded-full bg-brand-yellow px-7 py-4 text-sm font-extrabold text-brand-navy transition hover:-translate-y-1" href={siteConfig.jobSeekerFormUrl} {...linkProps}>{ml ? "ജോലി കണ്ടെത്താം" : "Find a Job"} <ArrowRight size={16} className="inline ml-2"/></a><a className="rounded-full bg-brand-navy px-7 py-4 text-sm font-extrabold text-white transition hover:-translate-y-1" href={siteConfig.employerFormUrl} {...linkProps}>{ml ? "ജീവനക്കാരെ കണ്ടെത്താം" : "Hire Employees"}</a></div>
+        <div className="mt-12 grid grid-cols-3 gap-3 md:gap-5 items-end max-w-5xl mx-auto"><div className="overflow-hidden rounded-t-[6rem] h-32 sm:h-52 md:h-72"><img src={photos.cafe} alt="A person preparing food at work" className="w-full h-full object-cover"/></div><div className="overflow-hidden rounded-t-[8rem] h-44 sm:h-64 md:h-96"><img src={photos.people} alt="Colleagues working together" className="w-full h-full object-cover"/></div><div className="overflow-hidden rounded-t-[6rem] h-32 sm:h-52 md:h-72"><img src={photos.work} alt="A professional at work" className="w-full h-full object-cover"/></div></div>
+      </div>
+    </section>
+    <section className="max-w-7xl mx-auto px-5 py-20 md:py-28"><div className="flex flex-col md:flex-row justify-between md:items-end gap-4"><div><p className="eyebrow">A WAY TO WORK FOR EVERYONE</p><h2 className="section-title mt-4">{ml ? "നിങ്ങൾക്ക് ഇണങ്ങുന്ന ജോലി" : "Find your kind of work."}</h2></div><p className="max-w-sm text-brand-body leading-7">{ml ? "നിങ്ങളുടെ ജീവിതത്തിനും ലക്ഷ്യങ്ങൾക്കും യോജിച്ച അടുത്ത ചുവട് കണ്ടെത്തൂ." : "Different lives call for different kinds of work. Find a starting point that feels right for you."}</p></div><div className="mt-10 border-t border-brand-navy/20">{workTypes.map((type, i)=><a key={type} href={siteConfig.jobSeekerFormUrl} {...linkProps} className="group flex items-center justify-between gap-4 py-5 border-b border-brand-navy/20 text-brand-navy"><span className="flex items-baseline gap-5"><span className="text-xs text-brand-body">0{i+1}</span><span className="text-xl md:text-3xl font-bold tracking-tight group-hover:translate-x-2 transition">{type}</span></span><ArrowUpRight size={20}/></a>)}</div></section>
+    <section className="bg-[#F3F2ED] py-20 md:py-28"><div className="max-w-7xl mx-auto px-5"><p className="eyebrow">MANY SKILLS. MANY POSSIBILITIES.</p><h2 className="section-title mt-4">Opportunities across industries.</h2><div className="grid md:grid-cols-4 auto-rows-[220px] gap-4 mt-10">{industries.map(item=><a key={item.name} href={siteConfig.jobSeekerFormUrl} {...linkProps} className={`group relative overflow-hidden rounded-2xl ${item.size}`}><img src={item.image} alt="" className="w-full h-full object-cover transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-[#17294b]/90 to-transparent"/><div className="absolute bottom-0 left-0 right-0 p-6 flex justify-between text-white font-bold text-xl"><span>{item.name}</span><ArrowUpRight/></div></a>)}</div><p className="mt-5 text-sm text-brand-body">Also explore cleaning, events, delivery, logistics and professional careers.</p></div></section>
+    <section className="bg-brand-navy text-white py-20 md:py-28"><div className="max-w-7xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center"><div><p className="text-xs font-extrabold tracking-[.18em] text-brand-yellow">ROOTED HERE</p><h2 className="mt-6 text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">Built for the way Kerala works.</h2><p className="mt-6 max-w-md leading-7 text-white/70">From a first job to a growing business, every connection starts with someone ready for what comes next.</p></div><div className="border-l-2 border-brand-yellow pl-7 md:pl-12"><p className="malayalam text-3xl md:text-4xl leading-relaxed font-bold">പല സ്ഥലങ്ങൾ. പല അവസരങ്ങൾ.<br/>എല്ലാത്തിനും ഒരു പുതിയ തുടക്കം.</p></div></div></section>
+    <section className="max-w-7xl mx-auto px-5 py-20 md:py-28 grid md:grid-cols-2 gap-8"><article><div className="overflow-hidden rounded-2xl h-80"><img src={photos.cafe} alt="Food service worker" className="w-full h-full object-cover"/></div><p className="eyebrow mt-7">FOR JOB SEEKERS</p><h2 className="text-3xl font-extrabold text-brand-navy mt-3">Work that fits your life.</h2><p className="mt-3 leading-7">Find work that fits your skills, location and lifestyle.</p><a className="inline-flex gap-2 items-center mt-5 font-bold text-brand-navy" href={siteConfig.jobSeekerFormUrl} {...linkProps}>Register now <ArrowRight size={17}/></a></article><article className="md:mt-16"><div className="overflow-hidden rounded-2xl h-80"><img src={photos.business} alt="People working together" className="w-full h-full object-cover"/></div><p className="eyebrow mt-7">FOR EMPLOYERS</p><h2 className="text-3xl font-extrabold text-brand-navy mt-3">Good people grow businesses.</h2><p className="mt-3 leading-7">Find the right people to grow your business.</p><a className="inline-flex gap-2 items-center mt-5 font-bold text-brand-navy" href={siteConfig.employerFormUrl} {...linkProps}>Hire employees <ArrowRight size={17}/></a></article></section>
+    <section className="bg-[#F8F6F0] py-20"><div className="max-w-7xl mx-auto px-5"><p className="eyebrow">HOW JOBMEE WORKS</p><h2 className="section-title mt-4">A simple place to start.</h2><div className="mt-10 grid md:grid-cols-3 gap-8">{["Tell us what you need.","Discover relevant opportunities.","Make the right connection."].map((s,i)=><div className="border-t border-brand-navy/30 pt-5" key={s}><span className="text-sm font-bold text-[#9C7610]">0{i+1}</span><h3 className="mt-8 text-2xl font-bold text-brand-navy">{s}</h3></div>)}</div></div></section>
+    <section className="max-w-7xl mx-auto px-5 py-20 md:py-28 grid md:grid-cols-[.8fr_1.2fr] gap-10"><div><p className="eyebrow">EXPLORE KERALA</p><h2 className="section-title mt-4">Closer to home.<br/>Closer to what&apos;s next.</h2><p className="mt-5 leading-7 max-w-sm">Tell us where you&apos;re looking when you register. Opportunities depend on current requirements.</p></div><div className="flex flex-wrap content-start gap-2">{districts.map(d=><span key={d} className="rounded-full border border-brand-navy/20 px-4 py-3 text-sm font-semibold text-brand-navy">{d}</span>)}</div></section>
+    {siteConfig.whatsappCommunityUrl && <section className="bg-[#EAF5EB] py-16"><div className="max-w-7xl mx-auto px-5 flex flex-wrap items-center justify-between gap-6"><div><p className="text-xs font-extrabold tracking-[.16em] text-[#17683C]">{ml ? "ജോബ്‌മീ കമ്മ്യൂണിറ്റി" : "THE JOBMEE COMMUNITY"}</p><h2 className="section-title mt-4">{ml ? "ജോലി അവസരങ്ങൾ ഇനി നിങ്ങളുടെ WhatsApp-ൽ." : "Let’s stay connected."}</h2><p className="mt-3">{ml ? "റിക്രൂട്ട്‌മെന്റ് വിവരങ്ങൾക്കായി ജോബ്‌മീ കമ്മ്യൂണിറ്റിയിൽ ചേരൂ." : "Join the JobMee community for recruitment updates."}</p></div><a className="inline-flex items-center gap-2 rounded-full bg-[#168346] text-white px-6 py-4 font-bold hover:bg-[#126b39] transition" href={siteConfig.whatsappCommunityUrl} {...linkProps}>{ml ? "WhatsApp കമ്മ്യൂണിറ്റിയിൽ ചേരൂ" : "Join our WhatsApp community"}<ArrowUpRight size={17}/></a></div></section>}
+  </div>;
 }

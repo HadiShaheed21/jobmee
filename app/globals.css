@@ -2,7 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { --font-inter: 'Inter', system-ui, sans-serif; }
-body { color: #424B57; }
+:root { --font-malayalam: "Noto Sans Malayalam", "Nirmala UI", system-ui; }
+html { scroll-behavior: smooth; }
+body { color: #424B57; background:#fff; font-family: Manrope, "Plus Jakarta Sans", Inter, system-ui, sans-serif; }
+.malayalam { font-family: var(--font-malayalam), sans-serif; }
+.eyebrow { font-size: .7rem; font-weight: 800; letter-spacing: .16em; color: #9b781d; }
+.section-title { font-size: clamp(2.4rem, 4.5vw, 4.5rem); line-height: 1.05; letter-spacing: -.05em; font-weight: 800; color: #17294b; }
+* { -webkit-tap-highlight-color: transparent; }
+@keyframes reveal { from { opacity:0; transform:translateY(16px) } to { opacity:1; transform:translateY(0) } }
+.reveal { animation: reveal .7s both cubic-bezier(.2,.7,.2,1); }
+.reveal-2 { animation: reveal .7s .12s both cubic-bezier(.2,.7,.2,1); }
+.reveal-3 { animation: reveal .7s .24s both cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; scroll-behavior:auto !important; transition-duration:.01ms !important; } }
 @keyframes float { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-10px) rotate(3deg);} }
 @keyframes breathe { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }

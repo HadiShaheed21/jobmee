@@ -22,3 +22,5 @@ pnpm-debug.log*
 
 # Deployment
 .vercel/
+.next-dev/
+tsconfig.tsbuildinfo

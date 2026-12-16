@@ -1,37 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
-
+import { useLanguage } from "@/components/LanguageProvider";
 export default function Header() {
-  const [open, setOpen] = useState(false);
-  return (
-    <header className="sticky top-0 z-40 bg-white border-b border-brand-border">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2 shrink-0">
-          <img src="/logo.png" alt="JobMee" width={120} height={40} className="h-8 w-auto" onError={(e) => { const t = e.target as HTMLImageElement; t.style.display = "none"; const s = t.parentElement?.querySelector("span"); if (s) (s as HTMLElement).style.display = "inline"; }} />
-          <span className="font-bold text-xl text-brand-navy" style={{ display: "none" }}>JobMee</span>
-        </Link>
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-brand-navy">
-          <Link href="/" className="hover:text-brand-yellow focus:outline-none focus:ring-2 focus:ring-brand-yellow rounded px-1">Home</Link>
-          <Link href="/about" className="hover:text-brand-yellow focus:outline-none focus:ring-2 focus:ring-brand-yellow rounded px-1">About</Link>
-          <Link href="/contact" className="hover:text-brand-yellow focus:outline-none focus:ring-2 focus:ring-brand-yellow rounded px-1">Contact</Link>
-        </nav>
-        <div className="hidden md:flex items-center gap-3">
-          <a href={siteConfig.jobSeekerFormUrl} target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-brand-yellow text-brand-navy rounded-lg font-semibold hover:opacity-90">Find a Job</a>
-          <a href={siteConfig.employerFormUrl} target="_blank" rel="noopener noreferrer" className="px-4 py-2 border border-brand-navy text-brand-navy rounded-lg font-semibold hover:bg-brand-navy hover:text-white">Hire Employees</a>
-        </div>
-        <button className="md:hidden text-brand-navy text-2xl" onClick={() => setOpen(!open)} aria-label="Menu">☰</button>
-      </div>
-      {open && (
-        <div className="md:hidden px-4 pb-4 flex flex-col gap-2 border-t border-brand-border">
-          <Link href="/" onClick={() => setOpen(false)} className="py-2">Home</Link>
-          <Link href="/about" onClick={() => setOpen(false)} className="py-2">About</Link>
-          <Link href="/contact" onClick={() => setOpen(false)} className="py-2">Contact</Link>
-          <a href={siteConfig.jobSeekerFormUrl} target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-brand-yellow text-brand-navy rounded-lg font-semibold text-center">Find a Job</a>
-          <a href={siteConfig.employerFormUrl} target="_blank" rel="noopener noreferrer" className="px-4 py-2 border border-brand-navy text-brand-navy rounded-lg font-semibold text-center">Hire Employees</a>
-        </div>
-      )}
-    </header>
-  );
+ const [open,setOpen]=useState(false),[scrolled,setScrolled]=useState(false); const {lang,toggle}=useLanguage(),ml=lang==="ml";
+ useEffect(()=>{const f=()=>setScrolled(scrollY>8);f();addEventListener("scroll",f);return()=>removeEventListener("scroll",f)},[]);
+ const nav=[["/",ml?"ഹോം":"Home"],["/about",ml?"ഞങ്ങളെക്കുറിച്ച്":"About us"],["/contact",ml?"ബന്ധപ്പെടുക":"Contact"]];
+ return <header className={`sticky top-0 z-40 transition-all ${scrolled?"bg-white/95 shadow-sm backdrop-blur border-b border-brand-border":"bg-white"}`}><div className="max-w-7xl mx-auto h-[74px] px-5 flex items-center justify-between gap-5"><Link href="/" className="flex items-center gap-2.5 text-brand-navy" aria-label="JobMee home"><img src="/jobmee-logo.jpg" alt="" width={44} height={44} className="h-11 w-11 rounded-full object-cover"/><span className="text-xl tracking-tight font-extrabold">Job<span className="text-[#D9A900]">Mee</span></span></Link><nav className="hidden lg:flex gap-7 text-sm font-bold text-brand-navy">{nav.map(([h,l])=><Link key={h} href={h} className="hover:text-[#BD8B00] transition">{l}</Link>)}</nav><div className="hidden lg:flex items-center gap-2.5"><button onClick={toggle} className="min-h-10 px-3 rounded-full border border-brand-border text-xs font-bold text-brand-navy">{ml?"English":"മലയാളം"}</button><a href={siteConfig.jobSeekerFormUrl} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 rounded-full bg-brand-yellow text-brand-navy text-sm font-extrabold hover:-translate-y-0.5 transition">{ml?"ജോലി കണ്ടെത്താം":"Find a job"}</a><a href={siteConfig.employerFormUrl} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 rounded-full bg-brand-navy text-white text-sm font-bold">{ml?"ജീവനക്കാരെ കണ്ടെത്താം":"Hire employees"}<ArrowUpRight className="inline ml-1" size={14}/></a></div><button className="lg:hidden grid place-items-center w-11 h-11 rounded-full border border-brand-border text-brand-navy" onClick={()=>setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">{open?<X/>:<Menu/>}</button></div>{open&&<div className="lg:hidden bg-white border-t border-brand-border px-5 py-5 space-y-2 shadow-lg">{nav.map(([h,l])=><Link key={h} href={h} onClick={()=>setOpen(false)} className="block py-3 text-brand-navy font-bold">{l}</Link>)}<button onClick={toggle} className="block py-3 text-brand-navy font-bold">{ml?"English":"മലയാളം"}</button><div className="grid grid-cols-2 gap-3 pt-2"><a href={siteConfig.jobSeekerFormUrl} target="_blank" rel="noopener noreferrer" className="text-center py-3 rounded-xl bg-brand-yellow text-brand-navy font-bold text-sm">{ml?"ജോലി കണ്ടെത്താം":"Find a job"}</a><a href={siteConfig.employerFormUrl} target="_blank" rel="noopener noreferrer" className="text-center py-3 rounded-xl bg-brand-navy text-white font-bold text-sm">{ml?"ജീവനക്കാരെ കണ്ടെത്താം":"Hire staff"}</a></div></div>}</header>;
 }

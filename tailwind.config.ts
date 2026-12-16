@@ -8,8 +8,8 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          yellow: '#FFC928',
-          navy: '#172B4D',
+          yellow: '#FFC526',
+          navy: '#17294B',
           cream: '#FFF9E8',
           body: '#424B57',
           border: '#E7E9ED',
